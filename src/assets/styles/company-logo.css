@@ -1,0 +1,17 @@
+/* Company marks keep a white backing so dark logos stay visible in dark mode. */
+.co-logos {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  vertical-align: middle;
+}
+.co-logos img {
+  display: block;
+  width: 44px;
+  height: 22px;
+  padding: 3px 4px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 5px;
+}

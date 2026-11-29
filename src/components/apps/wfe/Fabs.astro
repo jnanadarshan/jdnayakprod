@@ -1,4 +1,5 @@
 ---
+import CompanyLogo from '~/components/apps/CompanyLogo.astro';
 import { Icon } from 'astro-icon/components';
 import BarList from '~/components/apps/charts/BarList.astro';
 import { fabs, fabStatusOrder, type FabRegion } from '~/data/wfe';
@@ -152,7 +153,10 @@ const head = ['Company', 'Site', 'Region', 'Type', 'Node / product', 'Status', '
                     f.investment ?? '',
                   ])}
                 >
-                  <td class="lead font-semibold">{f.company}</td>
+                  <td class="lead font-semibold">
+                    <CompanyLogo company={f.company} class="mr-2" />
+                    {f.company}
+                  </td>
                   <td data-label="Site">{f.site}</td>
                   <td data-label="Region">{f.region}</td>
                   <td data-label="Type">{f.kind}</td>

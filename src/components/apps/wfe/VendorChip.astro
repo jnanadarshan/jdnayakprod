@@ -1,4 +1,5 @@
 ---
+import CompanyLogo from '~/components/apps/CompanyLogo.astro';
 import { vendorById } from '~/data/wfe';
 
 export interface Props {
@@ -18,9 +19,13 @@ const v = vendorById.get(id);
       data-sheet-item={v.id}
       title={`Open ${v.name}`}
     >
+      <CompanyLogo company={v.id} class="mr-1.5" />
       {v.name}
     </button>
   ) : (
-    <span class="badge">{id}</span>
+    <span class="badge">
+      <CompanyLogo company={id} class="mr-1.5" />
+      {id}
+    </span>
   )
 }

@@ -1,0 +1,138 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getEntry } from 'astro:content';
+import AppLayout from '~/layouts/AppLayout.astro';
+import { categoryLabels, indexUrl, logos, repoUrl } from '~/data/logos';
+import '~/assets/styles/logo-gallery.css';
+
+const entry = await getEntry('apps', 'technology-logo-repository');
+if (!entry) throw new Error('Missing src/content/apps/technology-logo-repository.md');
+const metadata = { title: entry.data.title, description: entry.data.summary };
+
+const categories = Object.entries(categoryLabels)
+  .map(([id, label]) => ({ id, label, count: logos.filter((l) => l.category === id).length }))
+  .filter((c) => c.count);
+const unverified = logos.filter((l) => !l.verified).length;
+---
+
+<AppLayout metadata={metadata}>
+  <header class="app-header">
+    <div class="app-header-inner glass">
+      <a href="/apps" class="app-icon-btn" aria-label="All apps" title="All apps"><Icon name="tabler:arrow-left" /></a>
+      <span class="app-brand">
+        <span class="app-brand-text">
+          <span class="app-brand-title">Technology Logo Repository</span>
+          <span class="app-brand-sub">Semiconductor logos in SVG</span>
+        </span>
+      </span>
+      <a href={repoUrl} class="app-icon-btn" aria-label="Source on GitHub" title="Source on GitHub">
+        <Icon name="tabler:brand-github" />
+      </a>
+      <button type="button" class="app-icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+        <Icon name="tabler:sun" class="theme-icon-dark" />
+        <Icon name="tabler:moon" class="theme-icon-light" />
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="view-head">
+      <h1 class="view-title">Semiconductor logos</h1>
+      <p class="view-lede">
+        Copy a CDN link or the SVG code, or download the file. All of them are listed in
+        <a class="lg-link" href={indexUrl}>index.json</a>.
+      </p>
+    </div>
+
+    <input
+      type="search"
+      class="lg-search"
+      data-filter-search="logos"
+      placeholder="Search company"
+      aria-label="Search companies"
+    />
+
+    <div class="chips" data-filter="logos" data-key="category" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-value="all" aria-pressed="true">
+        All <span class="count">{logos.length}</span>
+      </button>
+      {
+        categories.map((c) => (
+          <button type="button" class="chip" data-value={c.id} aria-pressed="false">
+            {c.label} <span class="count">{c.count}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <p class="lg-count" aria-live="polite">
+      <span data-filter-count="logos" data-one="logo" data-many="logos">{logos.length} logos</span>
+    </p>
+
+    <ul class="lg-grid" data-filterable="logos">
+      {
+        logos.map((l) => (
+          <li class="card lg-card" data-item data-f-category={l.category} data-search={`${l.name} ${l.id}`}>
+            <div class="lg-art">
+              <img src={l.url} alt={`${l.name} logo`} loading="lazy" decoding="async" />
+            </div>
+            <h2 class="lg-name">
+              <a href={l.website} rel="noopener">
+                {l.name}
+              </a>
+            </h2>
+            <p class="lg-meta">
+              {categoryLabels[l.category]} ·{' '}
+              <a href={l.source} rel="noopener">
+                source
+              </a>
+              {l.verified && ' · verified'}
+            </p>
+            <div class="lg-actions">
+              <button type="button" data-act="url" data-url={l.url} aria-label={`Copy ${l.name} logo link`}>
+                Link
+              </button>
+              <button type="button" data-act="svg" data-url={l.url} aria-label={`Copy ${l.name} logo SVG code`}>
+                SVG
+              </button>
+              <button
+                type="button"
+                data-act="download"
+                data-url={l.url}
+                data-file={`${l.id}.svg`}
+                aria-label={`Download ${l.name} logo`}
+              >
+                Download
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="lg-empty" data-filter-empty="logos" hidden>No logos match.</p>
+
+    <footer class="lg-note">
+      {
+        unverified > 0 && (
+          <p>
+            Early release: {unverified === logos.length ? 'these' : `${unverified} of these`} logos were collected from
+            Wikimedia Commons and are not yet checked against each company's brand page.
+          </p>
+        )
+      }
+      <p>
+        Logos and names are trademarks of their owners. No rights are granted, and inclusion does not imply endorsement.
+        Use a logo only to refer to its owner, follow the owner's brand guidelines and do not alter it. Rights holders
+        can
+        <a class="lg-link" href={`${repoUrl}/issues`}>ask for a correction or removal</a>.
+      </p>
+    </footer>
+  </main>
+
+  <p class="lg-toast" role="status" aria-live="polite"></p>
+
+  <script>
+    import '~/scripts/apps/shell';
+    import '~/scripts/apps/logo-gallery';
+  </script>
+</AppLayout>

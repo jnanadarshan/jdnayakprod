@@ -1,0 +1,547 @@
+{
+  "version": "0.2.0",
+  "notice": "Logos are trademarks of their owners. See TRADEMARKS.md.",
+  "count": 45,
+  "logos": [
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "category": "fabless",
+      "website": "https://www.nvidia.com/",
+      "wikidata": "Q182477",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/nvidia/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "category": "fabless",
+      "website": "https://www.amd.com/",
+      "wikidata": "Q128896",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/amd/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "qualcomm",
+      "name": "Qualcomm",
+      "category": "fabless",
+      "website": "https://www.qualcomm.com/",
+      "wikidata": "Q544847",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/qualcomm/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Qualcomm-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "broadcom",
+      "name": "Broadcom",
+      "category": "fabless",
+      "website": "https://www.broadcom.com/",
+      "wikidata": "Q790060",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/broadcom/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Broadcom_logo_(2016-present).svg",
+      "verified": false
+    },
+    {
+      "id": "mediatek",
+      "name": "MediaTek",
+      "category": "fabless",
+      "website": "https://www.mediatek.com/",
+      "wikidata": "Q699848",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/mediatek/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:MediaTek_Logo_wiki.svg",
+      "verified": false
+    },
+    {
+      "id": "marvell",
+      "name": "Marvell",
+      "category": "fabless",
+      "website": "https://www.marvell.com/",
+      "wikidata": "Q1347782",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/marvell/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Marvell_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "arm",
+      "name": "Arm",
+      "category": "ip",
+      "website": "https://www.arm.com/",
+      "wikidata": "Q296782",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/arm/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Arm_logo_2025.svg",
+      "verified": false
+    },
+    {
+      "id": "intel",
+      "name": "Intel",
+      "category": "idm",
+      "website": "https://www.intel.com",
+      "wikidata": "Q248",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/intel/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Intel_logo_2023.svg",
+      "verified": false
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "category": "idm",
+      "website": "https://www.samsung.com/",
+      "wikidata": "Q20716",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/samsung/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Samsung_Black_icon.svg",
+      "verified": false
+    },
+    {
+      "id": "texas-instruments",
+      "name": "Texas Instruments",
+      "category": "idm",
+      "website": "http://ti.com",
+      "wikidata": "Q193412",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/texas-instruments/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:TexasInstruments-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "infineon",
+      "name": "Infineon",
+      "category": "idm",
+      "website": "https://www.infineon.com/ja",
+      "wikidata": "Q311394",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/infineon/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Infineon-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "stmicroelectronics",
+      "name": "STMicroelectronics",
+      "category": "idm",
+      "website": "https://www.st.com/",
+      "wikidata": "Q661845",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/stmicroelectronics/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ST_logo_2020_blue_V.svg",
+      "verified": false
+    },
+    {
+      "id": "nxp",
+      "name": "NXP",
+      "category": "idm",
+      "website": "https://www.nxp.jp",
+      "wikidata": "Q1155668",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/nxp/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:NXP_Semiconductors_logo_2023.svg",
+      "verified": false
+    },
+    {
+      "id": "analog-devices",
+      "name": "Analog Devices",
+      "category": "idm",
+      "website": "https://www.analog.com/",
+      "wikidata": "Q484930",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/analog-devices/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Analog_Devices_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "onsemi",
+      "name": "onsemi",
+      "category": "idm",
+      "website": "https://www.onsemi.com/",
+      "wikidata": "Q1671509",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/onsemi/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Onsemi_logo_2021.svg",
+      "verified": false
+    },
+    {
+      "id": "microchip",
+      "name": "Microchip",
+      "category": "idm",
+      "website": "https://www.microchip.com/",
+      "wikidata": "Q1545076",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/microchip/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Microchip-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "renesas",
+      "name": "Renesas",
+      "category": "idm",
+      "website": "https://www.renesas.com/",
+      "wikidata": "Q1196269",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/renesas/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Renesas_Electronics_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "rohm",
+      "name": "ROHM",
+      "category": "idm",
+      "website": "https://www.rohm.co.jp/",
+      "wikidata": "Q1192667",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/rohm/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_ROHM.svg",
+      "verified": false
+    },
+    {
+      "id": "micron",
+      "name": "Micron",
+      "category": "memory",
+      "website": "https://tw.micron.com",
+      "wikidata": "Q1197548",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/micron/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Micron_Technology_logo_2024.svg",
+      "verified": false
+    },
+    {
+      "id": "sk-hynix",
+      "name": "SK hynix",
+      "category": "memory",
+      "website": "https://www.skhynix.com/",
+      "wikidata": "Q370719",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/sk-hynix/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:SK_Hynix.svg",
+      "verified": false
+    },
+    {
+      "id": "kioxia",
+      "name": "Kioxia",
+      "category": "memory",
+      "website": "https://www.kioxia-holdings.com",
+      "wikidata": "Q28840043",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/kioxia/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Kioxia.svg",
+      "verified": false
+    },
+    {
+      "id": "sandisk",
+      "name": "Sandisk",
+      "category": "memory",
+      "website": "https://www.sandisk.com/",
+      "wikidata": "Q260833",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/sandisk/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:SanDisk_2024_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "tsmc",
+      "name": "TSMC",
+      "category": "foundry",
+      "website": "https://www.tsmc.com/japanese",
+      "wikidata": "Q713418",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/tsmc/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:TSMC_wordmark.svg",
+      "verified": false
+    },
+    {
+      "id": "globalfoundries",
+      "name": "GlobalFoundries",
+      "category": "foundry",
+      "website": "https://gf.com/",
+      "wikidata": "Q691592",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/globalfoundries/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:GlobalFoundries_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "umc",
+      "name": "UMC",
+      "category": "foundry",
+      "website": "https://www.umc.com/",
+      "wikidata": "Q143616",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/umc/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:UMC-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "smic",
+      "name": "SMIC",
+      "category": "foundry",
+      "website": "https://www.smics.com/",
+      "wikidata": "Q648533",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/smic/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:SMIC_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "rapidus",
+      "name": "Rapidus",
+      "category": "foundry",
+      "website": "https://www.rapidus.inc/",
+      "wikidata": "Q115165470",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/rapidus/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Rapidus_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "asml",
+      "name": "ASML",
+      "category": "equipment",
+      "website": "https://www.asml.com/",
+      "wikidata": "Q297879",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/asml/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ASML_Holding_N.V._logo.svg",
+      "verified": false
+    },
+    {
+      "id": "applied-materials",
+      "name": "Applied Materials",
+      "category": "equipment",
+      "website": "https://www.appliedmaterials.com/",
+      "wikidata": "Q621610",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/applied-materials/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Applied_Materials_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "lam-research",
+      "name": "Lam Research",
+      "category": "equipment",
+      "website": "https://www.lamresearch.com/",
+      "wikidata": "Q1342041",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/lam-research/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Lam-Research-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "kla",
+      "name": "KLA",
+      "category": "equipment",
+      "website": "https://www.kla.com/",
+      "wikidata": "Q624649",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/kla/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:KLA_Corp._logo.svg",
+      "verified": false
+    },
+    {
+      "id": "tokyo-electron",
+      "name": "Tokyo Electron",
+      "category": "equipment",
+      "website": "https://www.tel.co.jp/",
+      "wikidata": "Q1351484",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/tokyo-electron/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Electron_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "asm",
+      "name": "ASM",
+      "category": "equipment",
+      "website": "https://www.asm.com/",
+      "wikidata": "Q2478569",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/asm/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ASM_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "advantest",
+      "name": "Advantest",
+      "category": "equipment",
+      "website": "https://www.advantest.com/ja",
+      "wikidata": "Q2722179",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/advantest/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ADVANTEST_company_logos.svg",
+      "verified": false
+    },
+    {
+      "id": "teradyne",
+      "name": "Teradyne",
+      "category": "equipment",
+      "website": "https://www.teradyne.com/",
+      "wikidata": "Q2404292",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/teradyne/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Teradyne_logo_2014.svg",
+      "verified": false
+    },
+    {
+      "id": "nikon",
+      "name": "Nikon",
+      "category": "equipment",
+      "website": "https://www.nikon.com/",
+      "wikidata": "Q1218180",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/nikon/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Nikon_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "canon",
+      "name": "Canon",
+      "category": "equipment",
+      "website": "https://global.canon/",
+      "wikidata": "Q62621",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/canon/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Canon_wordmark.svg",
+      "verified": false
+    },
+    {
+      "id": "zeiss",
+      "name": "ZEISS",
+      "category": "equipment",
+      "website": "https://www.zeiss.com",
+      "wikidata": "Q282186",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/zeiss/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Zeiss_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "synopsys",
+      "name": "Synopsys",
+      "category": "eda",
+      "website": "https://www.synopsys.com/",
+      "wikidata": "Q2303478",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/synopsys/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Synopsys_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "cadence",
+      "name": "Cadence",
+      "category": "eda",
+      "website": "https://www.cadence.com/",
+      "wikidata": "Q608776",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/cadence/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cadence-Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "siemens",
+      "name": "Siemens",
+      "category": "eda",
+      "website": "https://www.siemens.com/",
+      "wikidata": "Q81230",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/siemens/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Siemens_AG_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "sumco",
+      "name": "SUMCO",
+      "category": "materials",
+      "website": "https://www.sumcosi.com/english/",
+      "wikidata": "Q2208172",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/sumco/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Sumco_Logo.svg",
+      "verified": false
+    },
+    {
+      "id": "amkor",
+      "name": "Amkor",
+      "category": "osat",
+      "website": "https://amkor.com/",
+      "wikidata": "Q472536",
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/amkor/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Amkor_Technology_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "tata-electronics",
+      "name": "Tata Electronics",
+      "category": "foundry",
+      "website": "https://www.tataelectronics.com/",
+      "wikidata": null,
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/tata-electronics/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Tata_logo.svg",
+      "verified": false
+    },
+    {
+      "id": "onto-innovation",
+      "name": "Onto Innovation",
+      "category": "equipment",
+      "website": "https://ontoinnovation.com/",
+      "wikidata": null,
+      "variants": {
+        "color": "https://cdn.jsdelivr.net/gh/jnanadarshan/tech-logos@0.2.0/logos/onto-innovation/color.svg"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Onto_Innovation_logo.svg",
+      "verified": false
+    }
+  ]
+}

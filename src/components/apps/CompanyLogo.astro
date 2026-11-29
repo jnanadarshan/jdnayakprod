@@ -1,0 +1,22 @@
+---
+import { logosFor } from '~/data/logos';
+import '~/assets/styles/company-logo.css';
+
+export interface Props {
+  company: string;
+  class?: string;
+}
+
+const { company, class: className } = Astro.props;
+const found = logosFor(company);
+---
+
+{
+  found.length > 0 && (
+    <span class:list={['co-logos', className]} aria-hidden="true">
+      {found.map((l) => (
+        <img src={l.url} alt="" width="44" height="22" loading="lazy" decoding="async" />
+      ))}
+    </span>
+  )
+}
