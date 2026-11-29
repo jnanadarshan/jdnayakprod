@@ -90,6 +90,18 @@ const updated = new Date(`${meta.updated}-01T00:00:00Z`).toLocaleString('en', {
     </article>
 
     <article class="card span-2">
+      <h2 class="card-title">Licence</h2>
+      <p class="text-sm text-2 mt-1">
+        The dataset is licensed under
+        <a href={meta.license.url} target="_blank" rel="license noopener" class="underline">{meta.license.name}</a>. You
+        may share and adapt it, including commercially, if you give credit, link to the licence and say if you changed
+        anything.
+      </p>
+      <p class="text-sm text-2 mt-2">Credit: {meta.license.attribution}</p>
+      <p class="text-sm text-2 mt-2">{meta.license.scope}</p>
+    </article>
+
+    <article class="card span-2">
       <div class="flex items-start gap-3">
         <span class="app-brand-mark" aria-hidden="true"
           ><Icon name="tabler:device-mobile" width={18} height={18} /></span

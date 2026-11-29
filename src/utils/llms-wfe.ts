@@ -57,6 +57,7 @@ const table = (head: string[], rows: (string | number | undefined)[][]) =>
   [row(...head), row(...head.map(() => '---')), ...rows.map((r) => row(...r))].join('\n');
 
 const citation = `Cite as: "WFE Intelligence Hub, JD Nayak, ${WFE_BASE} (dataset reviewed ${meta.updated})".`;
+const licence = `Licence: [${meta.license.name}](${meta.license.url}). You may share and adapt the data, including commercially, if you credit "${meta.license.attribution}", link to the licence and say if you changed anything. ${meta.license.scope}`;
 
 /* ------------------------------------------------------------------ llms.txt (index) */
 
@@ -72,6 +73,8 @@ Dataset last reviewed: ${meta.updated}. Base year for market figures: ${meta.bas
 **Read this before quoting numbers.** ${meta.disclaimer} All values are rounded approximations compiled from public sources
 (SEMI statistics, company filings, government publications). They are not primary data, and they are an independent
 personal project, not employer or client work. ${citation}
+
+${licence}
 
 ## Machine-readable data
 
@@ -119,6 +122,8 @@ export function wfeFullText(): string {
     `Dataset last reviewed: ${meta.updated}.`,
     '',
     `**${meta.disclaimer}** Values are rounded approximations from public sources. ${citation}`,
+    '',
+    licence,
     '',
     '## Method and definitions',
     '',
@@ -312,6 +317,7 @@ export function wfeJson() {
     updated: meta.updated,
     baseYear: meta.baseYear,
     disclaimer: meta.disclaimer,
+    license: meta.license,
     citation: citation.replace(/^Cite as: "/, '').replace(/"\.$/, ''),
     units: {
       currency: 'USD',

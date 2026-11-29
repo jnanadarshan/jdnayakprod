@@ -123,6 +123,9 @@ const datasetLd = {
   url: WFE_URLS.app,
   creator: { '@type': 'Person', name: 'Jnanadarshan Nayak', url: 'https://jdnayak.com' },
   dateModified: wfeMeta.updated,
+  license: wfeMeta.license.url,
+  isAccessibleForFree: true,
+  creditText: wfeMeta.license.attribution,
   keywords: ['wafer fab equipment', 'WFE', 'semiconductor equipment', 'ASML', 'fab tracker', 'export controls'],
   distribution: [
     { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: WFE_URLS.json },

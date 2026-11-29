@@ -12,6 +12,14 @@ export const meta = {
   baseYear: 2024,
   disclaimer:
     'Indicative figures compiled from public sources and rounded. Market values for 2025 and 2026 are estimates. Verify against the primary source before citing.',
+  license: {
+    id: 'CC-BY-4.0',
+    name: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'WFE Intelligence Hub, JD Nayak, https://jdnayak.com/apps/wfe-intelligence-hub',
+    scope:
+      'Covers the compiled dataset and its original text. It does not cover third-party source material, company names or trademarks, the website code, or the World Fab Tracker map data.',
+  },
 };
 
 /* ------------------------------------------------------------------ Market */
