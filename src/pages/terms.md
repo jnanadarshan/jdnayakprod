@@ -3,7 +3,7 @@ title: 'Terms of Use'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: November 21, 2026
+_Last updated_: November 29, 2026
 
 By using jdnayak.com you agree to these terms.
 
@@ -18,6 +18,16 @@ Articles, project descriptions and homelab notes are shared for general informat
 ## Intellectual property
 
 Unless a page says otherwise, the text and original media on this site are copyright Jnanadarshan Nayak. You may quote short excerpts with a link back to the source. Code samples published in my repositories carry the licence stated in each repository.
+
+## World Fab Tracker data
+
+The World Fab Tracker data, including its fab list, locations, attributes and arrangement, is copyright Jnanadarshan Nayak with all rights reserved. You may view it on the page. Without prior written permission you may not:
+
+- copy, download, scrape or extract it, whether by hand or by automated means, in whole or in part;
+- republish, redistribute, sell or build another dataset, product or service from it;
+- use it to train, fine-tune, ground or evaluate AI models, or have an AI agent collect it.
+
+This includes copying for learning, research or personal purposes. Rights to text and data mining are reserved. The short-excerpt permission above does not apply to this data. Permission requests go through the [contact page](/contact).
 
 ## Links to other sites
 

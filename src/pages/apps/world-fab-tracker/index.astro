@@ -1,0 +1,98 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getEntry } from 'astro:content';
+import AppLayout from '~/layouts/AppLayout.astro';
+import { mappedFabs, meta } from '~/data/fabs';
+import { fabNotice } from '~/data/fabs/notice';
+import { fabStatusOrder } from '~/data/wfe';
+import { scramble } from '~/utils/scramble';
+import '~/assets/styles/fab-map.css';
+import '~/assets/styles/company-logo.css';
+
+const entry = await getEntry('apps', 'world-fab-tracker');
+if (!entry) throw new Error('Missing src/content/apps/world-fab-tracker.md');
+const metadata = { title: entry.data.title, description: entry.data.summary, robots: { index: false, follow: false } };
+
+const selects = [
+  { key: 'company', label: 'Company' },
+  { key: 'kind', label: 'Type' },
+  { key: 'country', label: 'Country' },
+];
+const statuses = fabStatusOrder.filter((s) => mappedFabs.some((f) => f.status === s));
+const payload = scramble(mappedFabs);
+---
+
+<AppLayout metadata={metadata} class="fabmap">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow, noai, noimageai, nosnippet, noarchive" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://jdnayak.com/terms#world-fab-tracker-data" />
+    <meta name="usage-restriction" content={fabNotice} />
+    <meta name="copyright" content="Jnanadarshan Nayak. All rights reserved." />
+  </Fragment>
+  <main id="main">
+    <div id="map" role="region" aria-label="Map of semiconductor fabs"></div>
+
+    <header class="fm-top">
+      <div class="fm-panel fm-search">
+        <a href="/apps" class="app-icon-btn" aria-label="All apps" title="All apps"><Icon name="tabler:arrow-left" /></a
+        >
+        <h1>World Fab Tracker</h1>
+        <input type="search" id="fm-q" placeholder="Search fab, company, city" aria-label="Search fabs" />
+      </div>
+      <div class="fm-chips" role="group" aria-label="Filter by status">
+        {
+          statuses.map((s) => (
+            <button type="button" class="fm-chip" data-status={s} aria-pressed="false">
+              <i class="fm-dot" data-s={s} />
+              {s}
+            </button>
+          ))
+        }
+      </div>
+      <div class="fm-panel fm-actions">
+        <button type="button" class="app-icon-btn" id="fm-theme" aria-label="Toggle dark mode" title="Toggle theme">
+          <Icon name="tabler:sun" class="theme-icon-dark" />
+          <Icon name="tabler:moon" class="theme-icon-light" />
+        </button>
+      </div>
+    </header>
+
+    <aside class="fm-panel fm-side" id="fm-side">
+      <button type="button" class="fm-side-head" id="fm-collapse" aria-expanded="true" aria-controls="fm-side-body">
+        <span><strong id="fm-count">{mappedFabs.length}</strong> of {mappedFabs.length} fabs</span>
+        <Icon name="tabler:chevron-down" />
+      </button>
+      <div class="fm-side-body" id="fm-side-body">
+        <div class="fm-filters">
+          {
+            selects.map((s) => (
+              <label>
+                {s.label}
+                <select data-filter={s.key}>
+                  <option value="">All</option>
+                </select>
+              </label>
+            ))
+          }
+          <button type="button" id="fm-reset">Reset filters</button>
+        </div>
+        <ul id="fm-list"></ul>
+        <div class="fm-note">
+          <p>
+            Early coverage: {mappedFabs.length} tracked fabs and packaging sites, not every fab. Locations are approximate.
+            Reviewed {meta.updated}. {meta.disclaimer} Company logos are trademarks of their owners.
+          </p>
+          <p><strong>{fabNotice}</strong> <a href="/terms#world-fab-tracker-data">Terms</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="fm-panel fm-card" id="fm-card" aria-live="polite" hidden></section>
+  </main>
+
+  <div id="fm-data" data-p={payload} hidden></div>
+  <script>
+    import '~/scripts/apps/fab-map';
+  </script>
+</AppLayout>

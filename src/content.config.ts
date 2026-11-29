@@ -75,6 +75,8 @@ const appsCollection = defineCollection({
     status: z.enum(['live', 'prototype', 'planned']).default('prototype'),
     order: z.number().default(100),
     draft: z.boolean().optional(),
+    // Reachable by direct link only: left off the Apps page and llms.txt.
+    unlisted: z.boolean().default(false),
     image: z.string().optional(),
     tags: z.array(z.string()).optional(),
     appUrl: z.string().url().optional(),

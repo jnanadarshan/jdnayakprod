@@ -11,7 +11,7 @@ const metadata = {
   description: 'Applications for semiconductor manufacturing: WFE intelligence, MES simulators and process simulations.',
 };
 
-const apps = (await getCollection('apps', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const apps = (await getCollection('apps', ({ data }) => !data.draft && !data.unlisted)).sort((a, b) => a.data.order - b.data.order);
 const items = await Promise.all(apps.map(async (a) => ({ a, image: await findImage(a.data.image) })));
 const labels = { mes: 'MES', analytics: 'Intelligence', '3d': '3D simulation', other: 'App' };
 ---

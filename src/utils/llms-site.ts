@@ -97,9 +97,9 @@ ${posts
 }
 
 async function appsSection() {
-  const apps = (await getCollection('apps', ({ data }) => !data.draft && data.status === 'live')).sort(
-    (a, b) => a.data.order - b.data.order
-  );
+  const apps = (
+    await getCollection('apps', ({ data }) => !data.draft && !data.unlisted && data.status === 'live')
+  ).sort((a, b) => a.data.order - b.data.order);
   return `## Apps
 
 ${apps.map((a) => `- [${a.data.title}](${abs(`/apps/${a.id}`)}): ${a.data.summary}`).join('\n')}

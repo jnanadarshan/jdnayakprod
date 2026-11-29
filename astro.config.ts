@@ -26,7 +26,14 @@ export default defineConfig({
   output: 'static',
 
   integrations: [
-    sitemap(),
+    sitemap({
+      // Keep pages that render <meta name="robots" content="noindex"> out of the sitemap,
+      // otherwise Search Console reports them as "Excluded by 'noindex' tag".
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !/^\/(tag\/|blog\/\d+\/?$|thanks\/?$|admin\/?|decapcms\/?|apps\/world-fab-tracker)/.test(pathname);
+      },
+    }),
     mdx(),
     icon({
       include: {

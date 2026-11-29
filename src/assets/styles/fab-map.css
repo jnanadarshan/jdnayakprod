@@ -1,0 +1,335 @@
+/* World Fab Tracker: full-screen map with floating panels. Tokens come from apps.css. */
+/* Monochrome frosted glass, matching the site header. Status dots are the only colour. */
+.app.fabmap {
+  --app-primary: #000;
+  --app-primary-soft: rgb(0 0 0 / 8%);
+  --app-bg: #fff;
+  --app-surface: rgb(255 255 255 / 62%);
+  --app-surface-2: rgb(0 0 0 / 5%);
+  --app-border: rgb(0 0 0 / 11%);
+  --app-text-1: #000;
+  --app-text-2: #262626;
+  --app-text-3: #525252;
+  --app-shadow-sm: 0 2px 8px rgb(0 0 0 / 8%);
+  --app-shadow-md: 0 6px 24px rgb(0 0 0 / 14%);
+}
+.dark .app.fabmap {
+  --app-primary: #fff;
+  --app-primary-soft: rgb(255 255 255 / 12%);
+  --app-bg: #0a0a0a;
+  --app-surface: rgb(18 18 18 / 62%);
+  --app-surface-2: rgb(255 255 255 / 8%);
+  --app-border: rgb(255 255 255 / 16%);
+  --app-text-1: #fafafa;
+  --app-text-2: #e5e5e5;
+  --app-text-3: #b3b3b3;
+  --app-shadow-sm: 0 2px 8px rgb(0 0 0 / 35%);
+  --app-shadow-md: 0 6px 24px rgb(0 0 0 / 45%);
+}
+.fm-panel,
+.fm-chip,
+.fabmap .maplibregl-ctrl-group {
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+.fm-side-body,
+.fm-card {
+  user-select: none;
+}
+.fabmap select option {
+  background: Canvas;
+  color: CanvasText;
+}
+.dark .fabmap .maplibregl-ctrl-group,
+.dark .fabmap .maplibregl-ctrl-attrib {
+  background: rgb(18 18 18 / 75%);
+  color: #e5e5e5;
+}
+.dark .fabmap .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.dark .fabmap .maplibregl-ctrl-group button span,
+.dark .fabmap .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.app.fabmap {
+  height: 100dvh;
+  overflow: hidden;
+}
+.fabmap #map {
+  position: fixed;
+  inset: 0;
+}
+.fm-panel {
+  position: fixed;
+  z-index: 5;
+  background: var(--app-surface);
+  color: var(--app-text-1);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-md);
+}
+.fm-top {
+  display: contents;
+}
+.fm-search {
+  top: calc(12px + env(safe-area-inset-top));
+  left: 12px;
+  width: 340px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px;
+}
+.fm-search h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.fm-search input {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  color: inherit;
+}
+.fm-actions {
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+.fm-chips {
+  position: fixed;
+  z-index: 4;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 364px;
+  right: 120px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+}
+.fm-chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--app-surface);
+  color: var(--app-text-1);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-sm);
+}
+.fm-chip[aria-pressed='true'] {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 1px var(--app-primary);
+}
+.fm-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.fm-dot[data-s='Operating'] {
+  background: #16a34a;
+}
+.fm-dot[data-s='Ramping'] {
+  background: #06b6d4;
+}
+.fm-dot[data-s='Pilot'] {
+  background: #8b5cf6;
+}
+.fm-dot[data-s='Construction'] {
+  background: #f59e0b;
+}
+.fm-dot[data-s='Planned'] {
+  background: #2563eb;
+}
+.fm-dot[data-s='Delayed'] {
+  background: #ef4444;
+}
+.fm-dot[data-s='Cancelled'] {
+  background: #8a8a8a;
+}
+.fm-side {
+  top: calc(124px + env(safe-area-inset-top));
+  left: 12px;
+  bottom: 12px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fm-side.collapsed {
+  bottom: auto;
+}
+.fm-side.collapsed .fm-side-body {
+  display: none;
+}
+.fm-side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.fm-side.collapsed .fm-side-head svg {
+  transform: rotate(-90deg);
+}
+.fm-side-body {
+  overflow-y: auto;
+  border-top: 1px solid var(--app-border);
+}
+.fm-filters {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--app-border);
+}
+.fm-filters label {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  font-size: 13px;
+  color: var(--app-text-2);
+}
+.fm-filters select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--app-surface);
+  color: var(--app-text-1);
+  border: 1px solid var(--app-border);
+}
+.fm-filters button {
+  justify-self: start;
+  font-size: 13px;
+  color: var(--app-primary);
+}
+#fm-list button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+}
+#fm-list button:hover,
+#fm-list button[aria-current='true'] {
+  background: var(--app-primary-soft);
+}
+#fm-list b {
+  display: block;
+  font-size: 13px;
+}
+#fm-list small {
+  display: block;
+  font-size: 12px;
+  color: var(--app-text-3);
+}
+.fm-empty,
+.fm-note {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--app-text-3);
+}
+.fm-note {
+  border-top: 1px solid var(--app-border);
+}
+.fm-note p + p {
+  margin-top: 8px;
+}
+.fm-note a {
+  text-decoration: underline;
+}
+.fm-card {
+  top: calc(80px + env(safe-area-inset-top));
+  right: 12px;
+  width: 320px;
+  max-height: calc(100dvh - 220px);
+  overflow-y: auto;
+  padding: 16px;
+}
+.fm-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  padding-right: 28px;
+}
+.fm-card p {
+  font-size: 13px;
+  color: var(--app-text-2);
+}
+.fm-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.fm-card dt {
+  color: var(--app-text-3);
+}
+.fm-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 4px;
+}
+.fabmap .maplibregl-ctrl-bottom-right {
+  bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 720px) {
+  .fm-search {
+    right: 12px;
+    width: auto;
+    padding-right: 96px;
+  }
+  .fm-search input {
+    width: calc(100% + 88px);
+  }
+  .fm-actions {
+    top: calc(16px + env(safe-area-inset-top));
+    right: 16px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .fm-chips {
+    top: calc(120px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+  }
+  .fm-side {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(40px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 55dvh;
+  }
+  .fm-side.collapsed {
+    bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  .fm-card {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 45dvh;
+    z-index: 6;
+  }
+  .fabmap .maplibregl-ctrl-group {
+    display: none;
+  }
+}

@@ -1,6 +1,33 @@
 User-agent: *
 Disallow:
 
+# World Fab Tracker data: all rights reserved. No copying, scraping or AI use, including for
+# learning or personal purposes. https://jdnayak.com/terms#world-fab-tracker-data
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+User-agent: AI2Bot
+User-agent: YouBot
+User-agent: Timpibot
+Disallow: /apps/world-fab-tracker
+
 # LLMs and AI agents
 #   Site profile and index:       https://jdnayak.com/llms.txt
 #   Full text incl. blog posts:   https://jdnayak.com/llms-full.txt
