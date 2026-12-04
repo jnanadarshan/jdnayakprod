@@ -1,36 +1,43 @@
-/* World Fab Tracker: full-screen map with floating panels. Tokens come from apps.css. */
-/* Monochrome frosted glass, matching the site header. Status dots are the only colour. */
+/*
+ * World Fab Tracker: full-screen map under floating frosted-glass panels.
+ * Tokens (primary, glass, text, shadows) come from the shared .app theme in apps.css, so the
+ * tracker matches the other apps in light and dark mode. Status dots keep their own colours.
+ */
+
 .app.fabmap {
-  --app-primary: #000;
-  --app-primary-soft: rgb(0 0 0 / 8%);
-  --app-bg: #fff;
-  --app-surface: rgb(255 255 255 / 62%);
-  --app-surface-2: rgb(0 0 0 / 5%);
-  --app-border: rgb(0 0 0 / 11%);
-  --app-text-1: #000;
-  --app-text-2: #262626;
-  --app-text-3: #525252;
-  --app-shadow-sm: 0 2px 8px rgb(0 0 0 / 8%);
-  --app-shadow-md: 0 6px 24px rgb(0 0 0 / 14%);
+  --fm-gap: 12px;
+  --fm-side-w: 348px;
+  --fm-header-h: 54px;
+  --fm-top: calc(var(--safe-top) + var(--fm-gap));
+  --fm-radius: 22px;
+  --fm-blur: saturate(170%) blur(24px);
+  --fm-hairline: rgb(15 23 42 / 7%);
+  --fm-inner-glow: inset 0 1px 0 rgb(255 255 255 / 65%);
+
+  height: 100dvh;
+  overflow: hidden;
 }
 .dark .app.fabmap {
-  --app-primary: #fff;
-  --app-primary-soft: rgb(255 255 255 / 12%);
-  --app-bg: #0a0a0a;
-  --app-surface: rgb(18 18 18 / 62%);
-  --app-surface-2: rgb(255 255 255 / 8%);
-  --app-border: rgb(255 255 255 / 16%);
-  --app-text-1: #fafafa;
-  --app-text-2: #e5e5e5;
-  --app-text-3: #b3b3b3;
-  --app-shadow-sm: 0 2px 8px rgb(0 0 0 / 35%);
-  --app-shadow-md: 0 6px 24px rgb(0 0 0 / 45%);
+  --fm-hairline: rgb(255 255 255 / 7%);
+  --fm-inner-glow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
-.fm-panel,
-.fm-chip,
-.fabmap .maplibregl-ctrl-group {
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  backdrop-filter: blur(24px) saturate(1.5);
+.fabmap #map {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- Glass panels */
+
+.fm-panel {
+  position: fixed;
+  z-index: 5;
+  color: var(--app-text-1);
+  background: var(--app-glass);
+  border: 1px solid var(--app-glass-border);
+  border-radius: var(--fm-radius);
+  box-shadow: var(--fm-inner-glow), var(--app-shadow-md);
+  -webkit-backdrop-filter: var(--fm-blur);
+  backdrop-filter: var(--fm-blur);
 }
 .fm-side-body,
 .fm-card {
@@ -40,104 +47,144 @@
   background: Canvas;
   color: CanvasText;
 }
-.dark .fabmap .maplibregl-ctrl-group,
-.dark .fabmap .maplibregl-ctrl-attrib {
-  background: rgb(18 18 18 / 75%);
-  color: #e5e5e5;
+
+/* ---------------------------------------------------------------- Floating header */
+
+.fm-bar {
+  top: var(--fm-top);
+  height: var(--fm-header-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px;
+  border-radius: 9999px;
+  z-index: 7;
 }
-.dark .fabmap .maplibregl-ctrl-attrib a {
-  color: inherit;
+.fm-bar-left {
+  left: var(--fm-gap);
+  width: min(560px, calc(100vw - var(--fm-gap) * 3 - var(--fm-header-h)));
 }
-.dark .fabmap .maplibregl-ctrl-group button span,
-.dark .fabmap .maplibregl-ctrl-attrib-button {
-  filter: invert(1);
+.fm-bar-right {
+  right: var(--fm-gap);
+  padding: 6px;
 }
-.app.fabmap {
-  height: 100dvh;
-  overflow: hidden;
+.fm-brand {
+  flex: 0 1 auto;
 }
-.fabmap #map {
-  position: fixed;
-  inset: 0;
-}
-.fm-panel {
-  position: fixed;
-  z-index: 5;
-  background: var(--app-surface);
-  color: var(--app-text-1);
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius);
-  box-shadow: var(--app-shadow-md);
-}
-.fm-top {
-  display: contents;
+.fm-brand h1 {
+  font-size: 14.5px;
 }
 .fm-search {
-  top: calc(12px + env(safe-area-inset-top));
-  left: 12px;
-  width: 340px;
-  display: grid;
-  grid-template-columns: auto 1fr;
+  flex: 1;
+  min-width: 0;
+  display: flex;
   align-items: center;
-  gap: 4px 8px;
-  padding: 8px;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--app-surface-2);
+  border: 1px solid transparent;
+  color: var(--app-text-3);
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
 }
-.fm-search h1 {
-  font-size: 15px;
-  font-weight: 700;
+.dark .fm-search {
+  background: rgb(255 255 255 / 6%);
+}
+.fm-search:focus-within {
+  border-color: var(--app-primary);
+  background: var(--app-surface);
+  box-shadow: 0 0 0 4px var(--app-primary-soft);
+}
+.fm-search svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 .fm-search input {
-  grid-column: 1 / -1;
-  width: 100%;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 16px;
-  background: var(--app-surface-2);
-  border: 1px solid var(--app-border);
-  color: inherit;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--app-text-1);
+  font-size: 14px;
 }
-.fm-actions {
-  top: calc(12px + env(safe-area-inset-top));
-  right: 12px;
-  display: flex;
-  gap: 4px;
-  padding: 4px;
+.fm-search input::placeholder {
+  color: var(--app-text-3);
 }
+.fm-search input:focus-visible {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- Status pills */
+
 .fm-chips {
   position: fixed;
   z-index: 4;
-  top: calc(16px + env(safe-area-inset-top));
-  left: 364px;
-  right: 120px;
+  top: calc(var(--fm-top) + var(--fm-header-h) + 10px);
+  left: calc(var(--fm-gap) * 2 + var(--fm-side-w));
+  right: var(--fm-gap);
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
+  padding: 2px 2px 10px;
   scrollbar-width: none;
+}
+.fm-chips {
+  /* Fade the trailing edge so a clipped row reads as scrollable. */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 28px;
+}
+.fm-chips::-webkit-scrollbar {
+  display: none;
 }
 .fm-chip {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px 0 11px;
+  border-radius: 9999px;
   font-size: 13px;
   font-weight: 500;
-  background: var(--app-surface);
+  color: var(--app-text-2);
+  background: var(--app-glass);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: var(--fm-inner-glow), var(--app-shadow-sm);
+  -webkit-backdrop-filter: var(--fm-blur);
+  backdrop-filter: var(--fm-blur);
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+.fm-chip:hover {
   color: var(--app-text-1);
-  border: 1px solid var(--app-border);
-  box-shadow: var(--app-shadow-sm);
+  background: var(--app-glass-strong);
 }
 .fm-chip[aria-pressed='true'] {
-  border-color: var(--app-primary);
-  box-shadow: 0 0 0 1px var(--app-primary);
+  color: #fff;
+  font-weight: 600;
+  background: var(--app-primary);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgb(1 97 239 / 30%);
 }
+.fm-chip[aria-pressed='true'] .fm-dot {
+  box-shadow: 0 0 0 2px #fff;
+}
+
 .fm-dot {
   flex: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
 }
 .fm-dot[data-s='Operating'] {
   background: #16a34a;
@@ -160,11 +207,14 @@
 .fm-dot[data-s='Cancelled'] {
   background: #8a8a8a;
 }
+
+/* ---------------------------------------------------------------- Floating sidebar */
+
 .fm-side {
-  top: calc(124px + env(safe-area-inset-top));
-  left: 12px;
-  bottom: 12px;
-  width: 340px;
+  top: calc(var(--fm-top) + var(--fm-header-h) + 10px);
+  left: var(--fm-gap);
+  bottom: var(--fm-gap);
+  width: var(--fm-side-w);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -179,152 +229,438 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px;
-  font-size: 14px;
+  gap: 8px;
+  padding: 7px 7px 7px 18px;
 }
-.fm-side.collapsed .fm-side-head svg {
+.fm-count {
+  font-size: 13px;
+  color: var(--app-text-3);
+}
+.fm-count strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--app-text-1);
+}
+.fm-side-head .app-icon-btn svg {
+  transition: transform 0.2s;
+}
+.fm-side.collapsed .fm-side-head .app-icon-btn svg {
   transform: rotate(-90deg);
 }
 .fm-side-body {
   overflow-y: auto;
-  border-top: 1px solid var(--app-border);
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--fm-hairline);
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border) transparent;
 }
+
 .fm-filters {
   display: grid;
   gap: 8px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--app-border);
+  padding: 14px;
 }
-.fm-filters label {
-  display: grid;
-  grid-template-columns: 76px 1fr;
+.fm-field {
+  position: relative;
+  display: flex;
   align-items: center;
-  font-size: 13px;
-  color: var(--app-text-2);
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--app-surface-2);
+  border: 1px solid transparent;
+  transition: border-color 0.15s;
 }
-.fm-filters select {
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 13px;
-  background: var(--app-surface);
+.dark .fm-field {
+  background: rgb(255 255 255 / 6%);
+}
+.fm-field:focus-within {
+  border-color: var(--app-primary);
+}
+.fm-field span {
+  flex: none;
+  width: 92px;
+  padding-left: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--app-text-3);
+}
+.fm-field select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 36px 0 4px;
+  appearance: none;
+  background: transparent;
+  border: 0;
   color: var(--app-text-1);
-  border: 1px solid var(--app-border);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
 }
-.fm-filters button {
+.fm-field select:focus-visible {
+  outline: none;
+}
+.fm-field svg {
+  position: absolute;
+  right: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--app-text-3);
+  pointer-events: none;
+}
+.fm-reset {
   justify-self: start;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-top: 2px;
+  padding: 0 14px 0 11px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--app-primary);
+  background: var(--app-primary-softer);
+  transition: background 0.15s;
+}
+.fm-reset:hover {
+  background: var(--app-primary-soft);
+}
+.fm-reset svg {
+  width: 15px;
+  height: 15px;
+}
+
+#fm-list {
+  display: grid;
+  gap: 2px;
+  padding: 0 8px 8px;
 }
 #fm-list button {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
   width: 100%;
-  padding: 9px 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
   text-align: left;
+  transition: background 0.15s;
 }
-#fm-list button:hover,
+#fm-list button:hover {
+  background: var(--app-primary-softer);
+}
 #fm-list button[aria-current='true'] {
   background: var(--app-primary-soft);
+  box-shadow: inset 0 0 0 1px rgb(1 97 239 / 25%);
 }
 #fm-list b {
   display: block;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 #fm-list small {
   display: block;
   font-size: 12px;
   color: var(--app-text-3);
 }
-.fm-empty,
-.fm-note {
-  padding: 12px 14px;
+.fm-empty {
+  padding: 10px 12px;
   font-size: 12px;
   color: var(--app-text-3);
 }
 .fm-note {
-  border-top: 1px solid var(--app-border);
+  margin: 0 14px 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--app-surface-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--app-text-3);
+}
+.dark .fm-note {
+  background: rgb(255 255 255 / 4%);
 }
 .fm-note p + p {
   margin-top: 8px;
 }
 .fm-note a {
+  color: var(--app-primary);
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
+
+/* ---------------------------------------------------------------- Detail card */
+
 .fm-card {
-  top: calc(80px + env(safe-area-inset-top));
-  right: 12px;
-  width: 320px;
-  max-height: calc(100dvh - 220px);
+  top: calc(var(--fm-top) + var(--fm-header-h) + 58px);
+  right: var(--fm-gap);
+  width: 330px;
+  max-height: calc(100dvh - var(--fm-header-h) - 140px);
   overflow-y: auto;
-  padding: 16px;
+  padding: 18px;
+  animation: fm-pop 0.22s ease-out;
+}
+@keyframes fm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-card {
+    animation: none;
+  }
+}
+.fm-card .co-logos {
+  margin-bottom: 10px;
 }
 .fm-card h2 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
-  padding-right: 28px;
+  letter-spacing: -0.01em;
+  padding-right: 40px;
 }
-.fm-card p {
+.fm-card > p {
   font-size: 13px;
   color: var(--app-text-2);
 }
 .fm-card dl {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 6px 14px;
-  margin-top: 12px;
+  gap: 0;
+  margin-top: 14px;
   font-size: 13px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--app-surface-2);
+}
+.dark .fm-card dl {
+  background: rgb(255 255 255 / 5%);
+}
+.fm-card dt,
+.fm-card dd {
+  padding: 8px 12px;
+  border-top: 1px solid var(--fm-hairline);
+}
+.fm-card dt:first-of-type,
+.fm-card dd:first-of-type {
+  border-top: 0;
 }
 .fm-card dt {
   color: var(--app-text-3);
 }
+.fm-card dd {
+  font-weight: 500;
+}
 .fm-close {
   position: absolute;
   top: 10px;
-  right: 12px;
-  padding: 4px;
-}
-.fabmap .maplibregl-ctrl-bottom-right {
-  bottom: env(safe-area-inset-bottom);
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: var(--app-surface-2);
 }
 
+/* Wide screens: status pills float in the gap between the two header pills. */
+@media (min-width: 1200px) {
+  .fm-chips {
+    top: calc(var(--fm-top) + (var(--fm-header-h) - 36px) / 2 - 2px);
+    left: calc(var(--fm-gap) * 2 + 560px);
+    right: calc(var(--fm-gap) * 2 + var(--fm-header-h));
+    justify-content: safe center;
+  }
+  .fm-card {
+    top: calc(var(--fm-top) + var(--fm-header-h) + 10px);
+    max-height: calc(100dvh - var(--fm-header-h) - 90px);
+  }
+}
+
+/* ---------------------------------------------------------------- Company logos around clusters */
+
+/* Zero-size marker centred on the cluster; pills and leader lines are positioned from its centre. */
+.fm-burst {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.fm-burst:hover {
+  z-index: 3;
+}
+.fm-burst.is-new {
+  animation: fm-fade 0.25s ease-out;
+}
+@keyframes fm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-burst.is-new {
+    animation: none;
+  }
+}
+.fm-burst-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+.fm-burst-lines line {
+  stroke: var(--app-primary);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.fm-burst-lines circle {
+  fill: var(--app-primary);
+  fill-opacity: 0.8;
+}
+.fm-co-pill {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 24px;
+  padding: 0 9px;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  color: var(--app-text-1);
+  background: var(--app-glass-strong);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: var(--app-shadow-sm);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+/* Logo pills keep a white backing so dark marks stay readable in dark mode. */
+.fm-co-logo {
+  padding: 0 5px;
+  background: rgb(255 255 255 / 94%);
+  border-color: rgb(15 23 42 / 10%);
+}
+.fm-co-logo img {
+  display: block;
+  width: 100%;
+  height: 14px;
+  object-fit: contain;
+  pointer-events: none;
+}
+button.fm-co-pill:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 2px var(--app-primary),
+    var(--app-shadow-md);
+}
+button.fm-co-pill:not(.fm-co-logo):hover {
+  color: #fff;
+  background: var(--app-primary);
+}
+.fm-co-more {
+  display: block;
+  padding: 0;
+  line-height: 22px;
+  text-align: center;
+  color: var(--app-text-3);
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- Map controls */
+
+.fabmap .maplibregl-ctrl-bottom-right {
+  bottom: var(--safe-bottom);
+  right: 4px;
+}
+.fabmap .maplibregl-ctrl-group {
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--app-glass);
+  border: 1px solid var(--app-glass-border);
+  box-shadow: var(--fm-inner-glow), var(--app-shadow-md);
+  -webkit-backdrop-filter: var(--fm-blur);
+  backdrop-filter: var(--fm-blur);
+}
+.fabmap .maplibregl-ctrl-group button {
+  width: 38px;
+  height: 38px;
+}
+.fabmap .maplibregl-ctrl-group button + button {
+  border-top-color: var(--fm-hairline);
+}
+.fabmap .maplibregl-ctrl-attrib {
+  border-radius: 9999px;
+  background: var(--app-glass);
+  color: var(--app-text-3);
+  -webkit-backdrop-filter: var(--fm-blur);
+  backdrop-filter: var(--fm-blur);
+}
+.fabmap .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: var(--app-glass-strong);
+  color: var(--app-text-3);
+  border: 1px solid var(--app-glass-border);
+}
+.fabmap .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.dark .fabmap .maplibregl-ctrl-group button span,
+.dark .fabmap .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+/* ---------------------------------------------------------------- Mobile */
+
 @media (max-width: 720px) {
+  .app.fabmap {
+    --fm-gap: 8px;
+    --fm-header-h: 52px;
+  }
+  .fm-brand .app-brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .fm-search {
-    right: 12px;
-    width: auto;
-    padding-right: 96px;
+    padding: 0 12px;
   }
   .fm-search input {
-    width: calc(100% + 88px);
-  }
-  .fm-actions {
-    top: calc(16px + env(safe-area-inset-top));
-    right: 16px;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
+    font-size: 16px; /* stops iOS zooming on focus */
   }
   .fm-chips {
-    top: calc(120px + env(safe-area-inset-top));
-    left: 12px;
-    right: 12px;
+    left: var(--fm-gap);
+    right: var(--fm-gap);
   }
   .fm-side {
     top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: calc(40px + env(safe-area-inset-bottom));
+    left: var(--fm-gap);
+    right: var(--fm-gap);
+    bottom: calc(var(--safe-bottom) + 40px);
     width: auto;
     max-height: 55dvh;
   }
   .fm-side.collapsed {
-    bottom: calc(40px + env(safe-area-inset-bottom));
+    bottom: calc(var(--safe-bottom) + 40px);
   }
   .fm-card {
     top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: calc(96px + env(safe-area-inset-bottom));
+    left: var(--fm-gap);
+    right: var(--fm-gap);
+    bottom: calc(var(--safe-bottom) + 104px);
     width: auto;
     max-height: 45dvh;
     z-index: 6;

@@ -34,23 +34,23 @@ const payload = scramble(mappedFabs);
     <div id="map" role="region" aria-label="Map of semiconductor fabs"></div>
 
     <header class="fm-top">
-      <div class="fm-panel fm-search">
-        <a href="/apps" class="app-icon-btn" aria-label="All apps" title="All apps"><Icon name="tabler:arrow-left" /></a
+      <div class="fm-panel fm-bar fm-bar-left">
+        <a href="/apps" class="app-icon-btn" aria-label="Back to all apps" title="All apps"
+          ><Icon name="tabler:arrow-left" /></a
         >
-        <h1>World Fab Tracker</h1>
-        <input type="search" id="fm-q" placeholder="Search fab, company, city" aria-label="Search fabs" />
+        <div class="app-brand fm-brand">
+          <span class="app-brand-mark" aria-hidden="true"><Icon name="tabler:world-pin" width={19} height={19} /></span>
+          <span class="app-brand-text">
+            <h1 class="app-brand-title">World Fab Tracker</h1>
+            <span class="app-brand-sub">Beta · {mappedFabs.length} sites</span>
+          </span>
+        </div>
+        <label class="fm-search">
+          <Icon name="tabler:search" />
+          <input type="search" id="fm-q" placeholder="Search fab, company, city" aria-label="Search fabs" />
+        </label>
       </div>
-      <div class="fm-chips" role="group" aria-label="Filter by status">
-        {
-          statuses.map((s) => (
-            <button type="button" class="fm-chip" data-status={s} aria-pressed="false">
-              <i class="fm-dot" data-s={s} />
-              {s}
-            </button>
-          ))
-        }
-      </div>
-      <div class="fm-panel fm-actions">
+      <div class="fm-panel fm-bar fm-bar-right">
         <button type="button" class="app-icon-btn" id="fm-theme" aria-label="Toggle dark mode" title="Toggle theme">
           <Icon name="tabler:sun" class="theme-icon-dark" />
           <Icon name="tabler:moon" class="theme-icon-light" />
@@ -58,24 +58,48 @@ const payload = scramble(mappedFabs);
       </div>
     </header>
 
+    <div class="fm-chips" role="group" aria-label="Filter by status">
+      {
+        statuses.map((s) => (
+          <button type="button" class="fm-chip" data-status={s} aria-pressed="false">
+            <i class="fm-dot" data-s={s} />
+            {s}
+          </button>
+        ))
+      }
+    </div>
+
     <aside class="fm-panel fm-side" id="fm-side">
-      <button type="button" class="fm-side-head" id="fm-collapse" aria-expanded="true" aria-controls="fm-side-body">
-        <span><strong id="fm-count">{mappedFabs.length}</strong> of {mappedFabs.length} fabs</span>
-        <Icon name="tabler:chevron-down" />
-      </button>
+      <div class="fm-side-head">
+        <span class="fm-count"
+          ><strong id="fm-count">{mappedFabs.length}</strong> <span>of {mappedFabs.length} fabs</span></span
+        >
+        <button
+          type="button"
+          class="app-icon-btn"
+          id="fm-collapse"
+          aria-expanded="true"
+          aria-controls="fm-side-body"
+          aria-label="Toggle fab list"
+          title="Toggle list"
+        >
+          <Icon name="tabler:chevron-down" />
+        </button>
+      </div>
       <div class="fm-side-body" id="fm-side-body">
         <div class="fm-filters">
           {
             selects.map((s) => (
-              <label>
-                {s.label}
+              <label class="fm-field">
+                <span>{s.label}</span>
                 <select data-filter={s.key}>
                   <option value="">All</option>
                 </select>
+                <Icon name="tabler:selector" />
               </label>
             ))
           }
-          <button type="button" id="fm-reset">Reset filters</button>
+          <button type="button" class="fm-reset" id="fm-reset"><Icon name="tabler:refresh" /> Reset filters</button>
         </div>
         <ul id="fm-list"></ul>
         <div class="fm-note">
